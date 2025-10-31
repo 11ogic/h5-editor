@@ -1,0 +1,439 @@
+/**
+ * GrapesJS 编辑器样式
+ * v2.0.0 - 四区域布局
+ * 
+ * 布局：
+ * [左侧Tab 45px] [左侧内容 280px] [画布 auto] [右侧 240px]
+ */
+
+/* ========== 根容器 ========== */
+.editor-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #1a1a1a;
+}
+
+/* ========== 左侧边栏 Tab 区域 (45px) ========== */
+.left-sidebar-tabs {
+  width: 45px;
+  height: 100vh;
+  background-color: #1a1a1a;
+  border-right: 1px solid #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  gap: 4px;
+}
+
+.tab-item {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  color: #a0a0a0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 20px;
+  margin-left: -1px; /* 抵消 border-right 的影响 */
+}
+
+.tab-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.tab-item.active {
+  background: #2a2a2a;
+  color: #7c3aed;
+  border-left-color: #7c3aed;
+}
+
+.tab-icon {
+  pointer-events: none;
+}
+
+/* ========== 左侧内容区域 (280px) ========== */
+.left-content-area {
+  width: 280px;
+  height: 100vh;
+  background-color: #2a2a2a;
+  border-right: 1px solid #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.content-header {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid #3a3a3a;
+  background-color: #2a2a2a;
+}
+
+.content-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.content-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* ========== 画布区域 (auto) ========== */
+.canvas-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+/* 画布顶部栏 (35px) */
+.canvas-top-bar {
+  height: 35px;
+  background-color: #2a2a2a;
+  border-bottom: 1px solid #3a3a3a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 12px;
+}
+
+.top-bar-left,
+.top-bar-center,
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-bar-center {
+  flex: 1;
+  justify-content: center;
+}
+
+/* 代码编辑按钮 */
+.code-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  color: #a0a0a0;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.code-btn:hover {
+  background: #3a3a3a;
+  color: #ffffff;
+}
+
+.code-btn.active {
+  background: #3a3a3a;
+  border-color: #7c3aed;
+  color: #7c3aed;
+}
+
+/* 设备切换器 */
+.device-selector {
+  display: flex;
+  gap: 4px;
+}
+
+.device-btn {
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  color: #a0a0a0;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.device-btn:hover {
+  background: #3a3a3a;
+  color: #ffffff;
+}
+
+.device-btn.active {
+  background: #3a3a3a;
+  border-color: #7c3aed;
+  color: #7c3aed;
+}
+
+/* 操作按钮 */
+.action-btn {
+  width: 32px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  color: #a0a0a0;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.action-btn:hover {
+  background: #3a3a3a;
+  color: #ffffff;
+}
+
+.action-btn:active {
+  background: #4a4a4a;
+  border-color: #7c3aed;
+  color: #7c3aed;
+}
+
+/* 画布主体区域 */
+.canvas-main {
+  flex: 1;
+  background-color: #000000;
+  overflow: hidden;
+  position: relative;
+}
+
+/* GrapesJS 容器 */
+.canvas-grapesjs-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* ========== GrapesJS 样式覆盖 ========== */
+
+/* 隐藏 GrapesJS 默认的工具栏和面板 */
+.gjs-pn-panels,
+.gjs-pn-views,
+.gjs-pn-views-container {
+  display: none !important;
+}
+
+/* Canvas 样式 */
+.gjs-cv-canvas {
+  background-color: #000000;
+  width: 100%;
+  height: 100%;
+}
+
+/* Frame 样式 */
+.gjs-frame {
+  border: none;
+  outline: none;
+}
+
+/* 深色主题适配 */
+.gjs-one-bg {
+  background-color: #2a2a2a;
+}
+
+.gjs-two-bg {
+  background-color: #1a1a1a;
+}
+
+.gjs-three-bg {
+  background-color: #3a3a3a;
+}
+
+.gjs-four-bg {
+  background-color: #000000;
+}
+
+.gjs-one-color {
+  color: #ffffff;
+}
+
+.gjs-two-color {
+  color: #a0a0a0;
+}
+
+.gjs-three-color {
+  color: #6a6a6a;
+}
+
+/* 主题色 */
+.gjs-four-color,
+.gjs-four-color-h:hover {
+  color: #7c3aed;
+}
+
+/* 组件边框高亮 */
+.gjs-selected {
+  outline: 2px solid #7c3aed !important;
+}
+
+.gjs-hovered {
+  outline: 1px dashed #7c3aed !important;
+}
+
+/* Toolbar */
+.gjs-toolbar {
+  background-color: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+}
+
+.gjs-toolbar-item {
+  color: #a0a0a0;
+}
+
+.gjs-toolbar-item:hover {
+  color: #ffffff;
+  background-color: #3a3a3a;
+}
+
+/* Badge */
+.gjs-badge {
+  background-color: #7c3aed;
+  color: #ffffff;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* Placeholder */
+.gjs-dashed *[data-highlightable] {
+  outline: 1px dashed rgba(124, 58, 237, 0.5);
+}
+
+/* 拖拽占位符 */
+.gjs-placeholder {
+  background-color: rgba(124, 58, 237, 0.2);
+  border: 2px dashed #7c3aed;
+}
+
+/* 拖拽移动中 */
+.gjs-dragging {
+  opacity: 0.8;
+}
+
+/* ========== 右侧边栏 (240px) ========== */
+.right-sidebar {
+  width: 240px;
+  height: 100vh;
+  background-color: #2a2a2a;
+  border-left: 1px solid #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 顶部 Tab 切换 (35px) */
+.sidebar-tabs {
+  height: 35px;
+  display: flex;
+  border-bottom: 1px solid #3a3a3a;
+  background-color: #2a2a2a;
+}
+
+.sidebar-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #a0a0a0;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-tab:hover {
+  color: #ffffff;
+}
+
+.sidebar-tab.active {
+  color: #ffffff;
+  border-bottom-color: #7c3aed;
+}
+
+/* 内容区域 */
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* ========== 通用样式 ========== */
+
+/* 占位文字 */
+.placeholder-text {
+  color: #6a6a6a;
+  font-size: 14px;
+  text-align: center;
+  padding: 24px;
+}
+
+/* 滚动条样式 */
+.content-body::-webkit-scrollbar,
+.sidebar-content::-webkit-scrollbar,
+.canvas-main::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.content-body::-webkit-scrollbar-track,
+.sidebar-content::-webkit-scrollbar-track,
+.canvas-main::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.content-body::-webkit-scrollbar-thumb,
+.sidebar-content::-webkit-scrollbar-thumb,
+.canvas-main::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 4px;
+}
+
+.content-body::-webkit-scrollbar-thumb:hover,
+.sidebar-content::-webkit-scrollbar-thumb:hover,
+.canvas-main::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}
+
+/* ========== 响应式设计 ========== */
+
+/* 小屏幕时自动折叠左侧内容区 */
+@media (max-width: 1280px) {
+  .left-content-area {
+    position: absolute;
+    left: 45px;
+    z-index: 100;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* 更小屏幕时自动折叠右侧边栏 */
+@media (max-width: 1024px) {
+  .right-sidebar {
+    position: absolute;
+    right: 0;
+    z-index: 100;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.3);
+  }
+}
+

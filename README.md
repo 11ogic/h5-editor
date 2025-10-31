@@ -1,140 +1,146 @@
-# ▲ / next-forge
+# 🧩 H5-editor
 
-**Production-grade Turborepo template for Next.js apps.**
+> 一个基于 **GrapesJS** 与 **AI 问询能力** 的可视化 H5 编辑器，让运营与产品无需开发即可通过拖拽、智能问答生成高质量的 H5 页面。
 
-<div>
-  <img src="https://img.shields.io/npm/dy/next-forge" alt="" />
-  <img src="https://img.shields.io/npm/v/next-forge" alt="" />
-  <img src="https://img.shields.io/github/license/vercel/next-forge" alt="" />
-</div>
+---
 
-## Overview
+## 🚀 项目简介
 
-[next-forge](https://github.com/vercel/next-forge) is a production-grade [Turborepo](https://turborepo.com) template for [Next.js](https://nextjs.org/) apps. It's designed to be a comprehensive starting point for building SaaS applications, providing a solid, opinionated foundation with minimal configuration required.
+**H5-editor** 致力于帮助产运团队通过「**可视化拖拽** + **AI 问询**」的方式快速生成活动页、落地页或营销素材。  
+用户无需具备前端开发经验，只需自然描述页面需求或调整组件样式，即可即时预览并发布。  
 
-Built on a decade of experience building web applications, next-forge balances speed and quality to help you ship thoroughly-built products faster.
+本项目以 [Vercel/next-forge](https://github.com/vercel/next-forge) 为模板，在此基础上深度整合 **GrapesJS** 作为核心编辑器，并扩展了多语言（i18n）、数据绑定、自定义组件及 AI 辅助功能。
 
-### Philosophy
+---
 
-next-forge is built around five core principles:
+## 🏗️ 技术架构
 
-- **Fast** — Quick to build, run, deploy, and iterate on
-- **Cheap** — Free to start with services that scale with you
-- **Opinionated** — Integrated tooling designed to work together
-- **Modern** — Latest stable features with healthy community support
-- **Safe** — End-to-end type safety and robust security posture
+### 🌐 高性能边缘应用
+| 模块 | 技术 | 说明 |
+|------|------|------|
+| 运行时 | **Cloudflare Workers + Hono** | 基于边缘计算的高性能应用运行环境 |
+| 数据库 | **Supabase + Drizzle ORM** | 轻量且现代的数据库服务与类型安全 ORM |
+| 状态管理 | **Zustand + TanStack Query** | 灵活轻量的全局状态与数据请求层 |
 
-## Demo
+---
 
-Experience next-forge in action:
+### 🧱 企业级应用栈
+| 层级 | 技术 | 说明 |
+|------|------|------|
+| 后端 | **NestJS + PostgreSQL + Drizzle ORM** | 高可维护性后端框架，配合类型安全数据库层 |
+| 前端 | **Next.js + React + TypeScript** | 企业级前端框架，支持 SSR 与强类型开发 |
+| 部署 | **AWS + Docker** | 云端自动化部署与容器化交付 |
 
-- [Web](https://demo.next-forge.com) — Marketing website
-- [App](https://app.demo.next-forge.com) — Main application
-- [Storybook](https://storybook.demo.next-forge.com) — Component library
-- [API](https://api.demo.next-forge.com/health) — API health check
+---
 
-## Features
+## ✨ 核心特性
 
-next-forge comes with batteries included:
+- 🧩 **可视化拖拽**：通过 GrapesJS 实现所见即所得的 H5 页面编辑。  
+- 🤖 **AI 问询生成**：支持自然语言描述，自动生成页面结构与样式。  
+- 🌍 **多语言支持（i18n）**：面向国际化的语言切换与文案本地化。  
+- 🔗 **数据源绑定**：可将组件与外部数据源进行动态绑定。  
+- 🧠 **自定义组件系统**：支持可插拔式组件扩展机制。  
+- ⚡ **边缘部署**：Cloudflare Workers 提供极低延迟的全球访问体验。  
 
-### Apps
+---
 
-- **Web** — Marketing site built with Tailwind CSS and TWBlocks
-- **App** — Main application with authentication and database integration
-- **API** — RESTful API with health checks and monitoring
-- **Docs** — Documentation site powered by Mintlify
-- **Email** — Email templates with React Email
-- **Storybook** — Component development environment
+## 🧰 快速开始
 
-### Packages
+### 1️⃣ 克隆项目
+```bash
+git clone https://github.com/11ogic/H5-editor.git
+cd H5-editor
+````
 
-- **Authentication** — Powered by [Clerk](https://clerk.com)
-- **Database** — Type-safe ORM with migrations
-- **Design System** — Comprehensive component library with dark mode
-- **Payments** — Subscription management via [Stripe](https://stripe.com)
-- **Email** — Transactional emails via [Resend](https://resend.com)
-- **Analytics** — Web ([Google Analytics](https://developers.google.com/analytics)) and product ([Posthog](https://posthog.com))
-- **Observability** — Error tracking ([Sentry](https://sentry.io)), logging, and uptime monitoring ([BetterStack](https://betterstack.com))
-- **Security** — Application security ([Arcjet](https://arcjet.com)), rate limiting, and secure headers
-- **CMS** — Type-safe content management for blogs and documentation
-- **SEO** — Metadata management, sitemaps, and JSON-LD
-- **AI** — AI integration utilities
-- **Webhooks** — Inbound and outbound webhook handling
-- **Collaboration** — Real-time features with avatars and live cursors
-- **Feature Flags** — Feature flag management
-- **Cron** — Scheduled job management
-- **Storage** — File upload and management
-- **Internationalization** — Multi-language support
-- **Notifications** — In-app notification system
+### 2️⃣ 安装依赖
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20+
-- [pnpm](https://pnpm.io) (or npm/yarn/bun)
-- [Stripe CLI](https://docs.stripe.com/stripe-cli) for local webhook testing
-
-### Installation
-
-Create a new next-forge project:
-
-```sh
-npx next-forge@latest init
+```bash
+pnpm install
 ```
 
-### Setup
+### 3️⃣ 启动开发环境
 
-1. Configure your environment variables
-2. Set up required service accounts (Clerk, Stripe, Resend, etc.)
-3. Run the development server
-
-For detailed setup instructions, read the [documentation](https://www.next-forge.com/docs).
-
-## Structure
-
-next-forge uses a monorepo structure managed by Turborepo:
-
-```
-next-forge/
-├── apps/           # Deployable applications
-│   ├── web/        # Marketing website (port 3001)
-│   ├── app/        # Main application (port 3000)
-│   ├── api/        # API server
-│   ├── docs/       # Documentation
-│   ├── email/      # Email templates
-│   └── storybook/  # Component library
-└── packages/       # Shared packages
-    ├── design-system/
-    ├── database/
-    ├── auth/
-    └── ...
+```bash
+pnpm dev
 ```
 
-Each app is self-contained and independently deployable. Packages are shared across apps for consistency and maintainability.
+### 4️⃣ 访问编辑器
 
-## Documentation
+在浏览器中打开：
 
-Full documentation is available at [next-forge.com/docs](https://www.next-forge.com/docs), including:
+```
+http://localhost:3000
+```
 
-- Detailed setup guides
-- Package documentation
-- Migration guides for swapping providers
-- Deployment instructions
-- Examples and recipes
+---
 
-## Contributing
+## 🧪 开发与调试
 
-We welcome contributions! See the [contributing guide](https://github.com/vercel/next-forge/blob/main/.github/CONTRIBUTING.md) for details.
+### Stripe CLI（如涉及支付）
 
-## Contributors
+如项目需集成 Stripe，可使用 [Stripe CLI](https://stripe.com/docs/stripe-cli) 调试 Webhook：
 
-<a href="https://github.com/vercel/next-forge/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=vercel/next-forge" />
-</a>
+```bash
+stripe listen --forward-to localhost:3000/api/webhook
+```
 
-Made with [contrib.rocks](https://contrib.rocks).
+### 数据迁移
 
-## License
+使用 Drizzle ORM：
 
-MIT
+```bash
+pnpm drizzle:generate
+pnpm drizzle:migrate
+```
+
+---
+
+## 🧭 项目结构（简要）
+
+```
+H5-editor/
+├─ apps/
+│  ├─ web/             # Next.js 前端编辑器
+│  └─ api/             # NestJS 后端服务
+├─ packages/
+│  ├─ ui/              # 共享组件库
+│  ├─ hooks/           # 自定义 Hook 集合
+│  └─ utils/           # 工具方法
+└─ drizzle/            # 数据库 Schema 与迁移文件
+```
+
+---
+
+## 📦 部署
+
+### 使用 Docker
+
+```bash
+docker build -t h5-editor .
+docker run -p 3000:3000 h5-editor
+```
+
+### 云部署
+
+* **前端**：部署至 Vercel / Cloudflare Pages
+* **边缘函数**：Cloudflare Workers
+* **后端**：AWS ECS / Lambda
+* **数据库**：Supabase / RDS PostgreSQL
+
+---
+
+## 🧑‍💻 贡献指南
+
+欢迎提交 Issue 或 PR 🙌
+请确保提交前通过以下检查：
+
+```bash
+pnpm lint
+pnpm test
+```
+
+---
+
+## 📄 开源协议
+
+本项目基于 [MIT License](./LICENSE) 开源。

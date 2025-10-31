@@ -4,7 +4,8 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
-      "@repo/*": ["../../packages/*"]
+      "@repo/*": ["../../packages/*"],
+      "@editor-lib/*": ["./app/(editor)/editor/lib/*"]
     }
   },
   "include": [
