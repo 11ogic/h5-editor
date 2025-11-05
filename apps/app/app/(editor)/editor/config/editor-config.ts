@@ -4,7 +4,10 @@
  * 参考文档：
  * - https://grapesjs.com/docs/getting-started.html#start-from-the-canvas
  * - https://grapesjs.com/docs/api/canvas.html
+ * - https://grapesjs.com/docs/getting-started.html#add-blocks
  */
+
+import { allBlocks } from './blocks-config';
 
 export const editorConfig = {
   // 容器配置
@@ -21,6 +24,12 @@ export const editorConfig = {
   canvas: {
     styles: [],
     scripts: [],
+  },
+  
+  // Block Manager 配置
+  blockManager: {
+    appendTo: '#blocks-container',
+    blocks: allBlocks,
   },
   
   // 设备管理器配置

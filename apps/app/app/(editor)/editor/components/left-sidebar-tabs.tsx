@@ -12,7 +12,12 @@
  * - 图床 (Assets)
  */
 
-export function LeftSidebarTabs() {
+interface LeftSidebarTabsProps {
+  activeTab: string;
+  onTabChange: (tabId: string) => void;
+}
+
+export function LeftSidebarTabs({ activeTab, onTabChange }: LeftSidebarTabsProps) {
   const tabs = [
     { id: 'blocks', label: '组件库', icon: '📦' },
     { id: 'layers', label: '图层', icon: '📑' },
@@ -25,8 +30,9 @@ export function LeftSidebarTabs() {
       {tabs.map((tab) => (
         <button
           key={tab.id}
-          className={`tab-item ${tab.id === 'blocks' ? 'active' : ''}`}
+          className={`tab-item ${activeTab === tab.id ? 'active' : ''}`}
           title={tab.label}
+          onClick={() => onTabChange(tab.id)}
         >
           <span className="tab-icon">{tab.icon}</span>
         </button>
@@ -34,4 +40,5 @@ export function LeftSidebarTabs() {
     </div>
   );
 }
+
 

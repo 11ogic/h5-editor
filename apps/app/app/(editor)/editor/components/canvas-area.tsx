@@ -16,7 +16,11 @@ import { CanvasContainer } from './canvas-container';
 
 type DeviceType = 'desktop' | 'tablet' | 'mobile';
 
-export function CanvasArea() {
+interface CanvasAreaProps {
+  onEditorReady?: (editor: any) => void;
+}
+
+export function CanvasArea({ onEditorReady }: CanvasAreaProps) {
   const [editor, setEditor] = useState<any>(null);
   const [currentDevice, setCurrentDevice] = useState<DeviceType>('desktop');
 
@@ -24,7 +28,12 @@ export function CanvasArea() {
   const handleEditorReady = useCallback((editorInstance: any) => {
     setEditor(editorInstance);
     console.log('🎨 编辑器就绪', editorInstance);
-  }, []);
+    
+    // 触发父组件回调
+    if (onEditorReady) {
+      onEditorReady(editorInstance);
+    }
+  }, [onEditorReady]);
 
   // 处理设备切换
   const handleDeviceChange = (device: DeviceType) => {

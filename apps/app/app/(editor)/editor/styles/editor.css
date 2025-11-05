@@ -89,7 +89,182 @@
 .content-body {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 0;
+}
+
+/* ========== Blocks 面板样式 ========== */
+
+.blocks-panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Blocks 顶部固定区域 */
+.blocks-header {
+  flex-shrink: 0;
+  background-color: #2a2a2a;
+  border-bottom: 1px solid #3a3a3a;
+  padding: 12px;
+}
+
+/* Blocks Tab 切换 */
+.blocks-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  background-color: #1a1a1a;
+  border-radius: 6px;
+  padding: 3px;
+}
+
+.blocks-tab {
+  flex: 1;
+  padding: 6px 12px;
+  background: transparent;
+  border: none;
+  color: #a0a0a0;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.blocks-tab:hover {
+  color: #ffffff;
+  background-color: #2a2a2a;
+}
+
+.blocks-tab.active {
+  color: #ffffff;
+  background-color: #3a3a3a;
+}
+
+/* Blocks 搜索框 */
+.blocks-search {
+  width: 100%;
+}
+
+.blocks-search-input {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: #1a1a1a;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.blocks-search-input::placeholder {
+  color: #6a6a6a;
+}
+
+.blocks-search-input:focus {
+  border-color: #7c3aed;
+  background-color: #2a2a2a;
+}
+
+/* Blocks 主体区域 */
+.blocks-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.blocks-list {
+  padding: 10px;
+}
+
+.blocks-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: #6a6a6a;
+  font-size: 14px;
+}
+
+/* GrapesJS Blocks 样式覆盖 */
+.gjs-blocks-c {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+}
+
+.gjs-block {
+  width: calc(50% - 4px) !important;
+  min-height: 70px !important;
+  height: auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px !important;
+  background-color: #1a1a1a;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  cursor: grab;
+  transition: all 0.2s ease;
+}
+
+.gjs-block:hover {
+  background-color: #2a2a2a;
+  border-color: #7c3aed;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.gjs-block:active {
+  cursor: grabbing;
+}
+
+.gjs-block__media {
+  width: 28px !important;
+  height: 28px !important;
+  margin-bottom: 6px;
+  color: #a0a0a0;
+}
+
+.gjs-block svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gjs-block-label {
+  font-size: 11px;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* Block 分类 */
+.gjs-block-category {
+  margin-bottom: 12px;
+}
+
+.gjs-block-category .gjs-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 6px 0;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #3a3a3a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 占位符文本 */
+.placeholder-text {
+  padding: 40px 20px;
+  text-align: center;
+  color: #6a6a6a;
+  font-size: 14px;
 }
 
 /* ========== 画布区域 (auto) ========== */

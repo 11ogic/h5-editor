@@ -80,12 +80,12 @@ pnpm dev
 ### 📋 待办事项
 
 #### 下一步计划
-1. [ ] 左侧组件库面板实现
+1. [x] 左侧组件库面板实现 ✅
 2. [ ] 左侧图层面板实现
 3. [x] 画布区域 GrapesJS 集成 ✅
 4. [ ] 右侧样式面板实现
 5. [ ] 右侧属性面板实现
-6. [ ] Tab 切换交互逻辑
+6. [x] Tab 切换交互逻辑 ✅
 
 ---
 
@@ -178,6 +178,161 @@ pnpm dev
 - ✅ **原因**: `handleEditorReady` 函数在每次渲染时重新创建，导致 `useEffect` 依赖项变化
 - ✅ **解决方案**: 使用 `useCallback` 包裹 `handleEditorReady`，并添加空依赖数组
 - ✅ **影响**: 编辑器现在可以正常初始化和渲染
+
+---
+
+#### 4. Blocks 组件库集成 📦
+**描述**: 创建组件库面板，集成 GrapesJS Block Manager，实现拖拽添加组件功能
+
+**文件清单**:
+- ✅ `config/blocks-config.ts` - Blocks 配置文件
+- ✅ `components/blocks-panel.tsx` - Blocks 面板组件
+- ✅ `components/left-content-area.tsx` - 左侧内容区（更新，支持Tab切换）
+- ✅ `components/left-sidebar-tabs.tsx` - 左侧Tab栏（更新，支持状态管理）
+- ✅ `components/editor-layout.tsx` - 编辑器布局（更新，添加状态管理）
+- ✅ `components/canvas-area.tsx` - 画布区域（更新，支持编辑器实例回调）
+- ✅ `config/editor-config.ts` - 编辑器配置（更新，添加blockManager配置）
+- ✅ `styles/editor.css` - 样式文件（更新，添加Blocks样式）
+
+**实现功能**:
+- ✅ 17+ 预定义组件 Blocks（基础、布局、媒体、表单）
+- ✅ Block 分类管理（基础组件、布局组件、媒体组件、表单组件）
+- ✅ 左侧 Tab 切换功能（组件库、图层、全局样式、图床）
+- ✅ Block 拖拽到画布功能
+- ✅ 编辑器实例在组件间传递
+- ✅ SVG 图标支持
+- ✅ 深色主题 UI 适配
+- ✅ Hover 和拖拽交互效果
+
+**Blocks 列表**:
+
+基础组件:
+- 区块 (Section)
+- 文本 (Text)
+- 图片 (Image)
+- 链接 (Link)
+- 按钮 (Button)
+
+布局组件:
+- 容器 (Container)
+- 行容器 (Row)
+- 列容器 (Column)
+
+媒体组件:
+- 视频 (Video)
+- 地图 (Map)
+
+表单组件:
+- 表单 (Form)
+- 输入框 (Input)
+- 文本域 (Textarea)
+- 下拉选择 (Select)
+- 复选框 (Checkbox)
+- 单选框 (Radio)
+
+**技术实现**:
+- 使用 React useState 管理 Tab 状态和编辑器实例
+- 通过 props 在组件间传递 activeTab 和 editor 实例
+- Block 配置完全分离到独立配置文件
+- 使用 TypeScript 接口约束 Block 配置
+- GrapesJS Block Manager API 集成
+
+**参考文档**:
+- [Add Blocks](https://grapesjs.com/docs/getting-started.html#add-blocks)
+- [Block Manager Module](https://grapesjs.com/docs/modules/Blocks.html)
+
+**测试方式**:
+```bash
+cd apps/app
+pnpm dev
+# 访问 http://localhost:3000/editor
+# 1. 点击左侧 Tab 可以切换面板
+# 2. 在组件库中可以看到按分类排列的 Blocks
+# 3. 拖拽 Block 到画布中可以添加组件
+# 4. Hover Block 时有高亮和抬升效果
+```
+
+**关键代码片段**:
+```typescript
+// Block 配置示例
+{
+  id: 'button',
+  label: '按钮',
+  category: '基础组件',
+  content: {
+    type: 'link',
+    content: '点击按钮',
+    style: {
+      'background-color': '#3b82f6',
+      color: '#ffffff',
+      // ...
+    },
+  },
+  media: '<svg>...</svg>',
+}
+
+// Block Manager 配置
+blockManager: {
+  appendTo: '#blocks-container',
+  blocks: allBlocks,
+}
+```
+
+---
+
+#### 5. Blocks 面板优化 - 搜索和 Tab 切换 🔍
+**描述**: 优化 Blocks 面板布局，添加搜索功能和 Regular/Symbols Tab 切换
+
+**文件清单**:
+- ✅ `components/blocks-panel.tsx` - 更新，添加搜索和 Tab 功能
+- ✅ `styles/editor.css` - 更新，优化 Block 尺寸和样式
+
+**实现功能**:
+- ✅ 顶部固定区域（Tab + 搜索框）
+- ✅ Regular/Symbols Tab 切换
+- ✅ 实时搜索过滤 Blocks
+- ✅ 优化 Block 尺寸（一行显示 2 个）
+- ✅ 缩小图标和文字大小
+- ✅ 搜索框获焦高亮效果
+
+**UI 优化**:
+- Block 尺寸从 `50% - 5px` 缩小到 `50% - 4px`
+- Block 高度从 80px 降低到 70px
+- 图标从 32px 缩小到 28px
+- 文字从 12px 缩小到 11px
+- 间距优化，更紧凑的布局
+
+**交互优化**:
+- Tab 切换有 hover 和 active 状态
+- 搜索框支持实时过滤
+- 搜索时隐藏不匹配的 Blocks
+- 清空搜索框显示所有 Blocks
+
+**技术实现**:
+```typescript
+// 搜索过滤实现
+useEffect(() => {
+  if (searchQuery) {
+    const blocks = editor.BlockManager.getAll();
+    blocks.forEach((block: any) => {
+      const label = block.get('label').toLowerCase();
+      const shouldShow = label.includes(searchQuery.toLowerCase());
+      block.view.el.style.display = shouldShow ? '' : 'none';
+    });
+  }
+}, [editor, searchQuery]);
+```
+
+**测试方式**:
+```bash
+cd apps/app
+pnpm dev
+# 访问 http://localhost:3000/editor
+# 1. 查看 Blocks 一行显示 2 个
+# 2. 点击 Regular/Symbols Tab 切换
+# 3. 在搜索框输入关键词，Blocks 实时过滤
+# 4. 清空搜索，显示所有 Blocks
+```
 
 ---
 
